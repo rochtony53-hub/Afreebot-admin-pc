@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<title>AfreeBot Admin PC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="logo.png" alt="Logo AfreeBot Admin">
+  <div class="brand"><div class="name">AFREEBOT ADMIN</div><div class="sub">Générateur de jetons · PC</div></div>
+  <div class="grow"></div>
+  <div id="cloudBadge" class="badge off">Cloud : non configuré</div>
+  <div id="statTotal" class="badge">0 vendus</div>
+</header>
+<div id="keyWarn" class="warn hide"></div>
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on">ACCUEIL</button>
+  <button data-tab="history">HISTORIQUE</button>
+  <button data-tab="team">ÉQUIPE</button>
+  <button data-tab="verify">VÉRIFIER</button>
+  <button data-tab="key">CLÉ &amp; RÉGLAGES</button>
+</nav>
+<main>
+  <section id="tab-home" class="tab on">
+    <div class="grid2">
+      <div class="card">
+        <h2>Nouveau jeton</h2>
+        <div class="lbl">Type</div>
+        <div class="row" id="typeRow">
+          <button class="chip on" data-type="perso">Personnel · 1 téléphone</button>
+          <button class="chip" data-type="pub">Public · essai</button>
+        </div>
+        <div id="pubInfo" class="hint amber hide"></div>
+        <div class="lbl">Produit</div>
+        <div class="row" id="prodRow">
+          <button class="tile on" data-prod="0"><b>AfreeBot</b><span>AFree</span></button>
+          <button class="tile" data-prod="1"><b>TurboBot</b><span>TurboAbonnes · PR.SOCIAL</span></button>
+        </div>
+        <div id="persoBox">
+          <div class="lbl">Code appareil du client</div>
+          <input id="device" type="text" autocomplete="off" spellcheck="false" placeholder="ex. A1B2-C3D4">
+          <div class="hint">Le client le copie dans l'application &gt; Licence &gt; Code appareil. Pour TurboBot il commence par TB-.</div>
+        </div>
+        <div class="lbl">Durée</div>
+        <div class="row" id="modeRow">
+          <button class="chip on" data-mode="duration">Jours + heures</button>
+          <button class="chip" data-mode="until">Date limite</button>
+        </div>
+        <div id="durBox">
+          <div class="row wrap" id="presetRow"></div>
+          <div class="row">
+            <label class="inl">Jours <input id="days" type="number" min="0" max="3650" value="30"></label>
+            <label class="inl">Heures <input id="hours" type="number" min="0" max="23" value="0"></label>
+          </div>
+          <div class="row wrap" id="presetHours"></div>
+        </div>
+        <div id="dateBox" class="hide">
+          <div class="row wrap" id="quickDates"></div>
+          <label class="inl">Date limite (incluse) <input id="untilDate" type="date"></label>
+        </div>
+        <div id="hourBox" class="hide">
+          <div class="lbl">Heure limite (facultative)</div>
+          <div class="row wrap" id="hourChips"></div>
+          <label class="inl">Autre heure <input id="hourTime" type="time"></label>
+          <div class="hint" id="hourHint"></div>
+        </div>
+        <div class="lbl">Note (facultative)</div>
+        <input id="note" type="text" autocomplete="off" placeholder="nom du client, paiement…">
+        <button id="btnGen" class="primary">Générer le jeton</button>
+        <div id="genErr" class="err hide"></div>
+      </div>
+      <div class="card" id="resultCard">
+        <h2>Résultat</h2>
+        <div id="resEmpty" class="muted">Le jeton créé apparaît ici. Il est copié automatiquement.</div>
+        <div id="resBox" class="hide">
+          <div id="resSummary" class="summary"></div>
+          <textarea id="resToken" readonly rows="5"></textarea>
+          <div class="row wrap">
+            <button id="btnCopyTok" class="btn">Copier le jeton</button>
+            <button id="btnCopyShare" class="btn accent">Copier le message à envoyer</button>
+          </div>
+          <div class="lbl">Message à envoyer au client</div>
+          <textarea id="resShare" readonly rows="10"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-history" class="tab">
+    <div class="card">
+      <div class="row">
+        <input id="histSearch" type="text" placeholder="Rechercher (note, code appareil, produit, jeton)">
+        <button id="btnHistExport" class="btn">Exporter (.txt)</button>
+      </div>
+      <div id="histStats" class="muted"></div>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <section id="tab-team" class="tab">
+    <div class="card">
+      <h2>Équipe (compteur partagé)</h2>
+      <div id="cloudStatus" class="muted">Non configuré.</div>
+      <div class="row wrap">
+        <button id="btnSync" class="btn accent">Actualiser</button>
+      </div>
+      <div id="cloudBody"></div>
+    </div>
+    <div class="card">
+      <h2>Connexion au serveur</h2>
+      <div class="lbl">Adresse du serveur</div>
+      <input id="cloudUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://xxxx.workers.dev">
+      <div class="lbl">Clé d'accès (X-Admin-Key)</div>
+      <input id="cloudKey" type="password" autocomplete="off" spellcheck="false">
+      <div class="row wrap">
+        <button id="btnCloudSave" class="btn accent">Enregistrer et tester</button>
+        <button id="btnCloudClear" class="btn">Déconnecter</button>
+      </div>
+      <div class="hint">Le jeton n'est jamais envoyé au serveur : seulement son identifiant, le code appareil, la date, le produit et la note. Les jetons publics ne sont pas envoyés.</div>
+    </div>
+  </section>
+
+  <section id="tab-verify" class="tab">
+    <div class="card">
+      <h2>Vérifier un jeton</h2>
+      <textarea id="verText" rows="5" placeholder="Collez un jeton ici"></textarea>
+      <button id="btnVerify" class="primary">Vérifier</button>
+      <pre id="verOut" class="out hide"></pre>
+    </div>
+  </section>
+
+  <section id="tab-key" class="tab">
+    <div class="grid2">
+      <div class="card">
+        <h2>Clé de signature</h2>
+        <div class="lbl">Empreinte</div>
+        <div id="keyFp" class="mono big"></div>
+        <div class="lbl">Clé publique (à mettre dans AfreeBot / TurboBot)</div>
+        <textarea id="keyPub" readonly rows="3"></textarea>
+        <div class="row wrap">
+          <button id="btnPubCopy" class="btn">Copier la clé publique</button>
+        </div>
+        <div class="lbl">Commande Termux (installe la clé publique dans le dépôt)</div>
+        <div class="row">
+          <input id="termuxDir" type="text" value="Afree-bot" spellcheck="false">
+          <button id="btnTermux" class="btn accent">Copier la commande</button>
+        </div>
+        <div class="lbl">Sauvegarde de la clé privée</div>
+        <div class="hint amber">Le texte de sauvegarde permet de signer des jetons : gardez-le dans un endroit PRIVÉ. C'est le même format que l'Admin Android : collez-le ici pour utiliser la même clé sur PC et téléphone.</div>
+        <div class="row wrap">
+          <button id="btnBackup" class="btn">Copier la sauvegarde</button>
+        </div>
+        <textarea id="restoreText" rows="3" placeholder="Collez ici une sauvegarde AFB1:… pour restaurer"></textarea>
+        <button id="btnRestore" class="btn danger">Restaurer cette sauvegarde</button>
+        <div id="keyMsg" class="hint"></div>
+        <div id="keyProt" class="hint"></div>
+      </div>
+      <div class="card">
+        <h2>Règles de la licence</h2>
+        <ul id="rules" class="rules"></ul>
+        <div id="about" class="muted"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hide"></div>
+<script src="app.js"></script>
+</body>
+</html>

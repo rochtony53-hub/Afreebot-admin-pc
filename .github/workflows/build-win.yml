@@ -1,0 +1,31 @@
+name: Build Windows (Admin PC)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (logique + format des jetons)
+        run: node tests/run.js
+      - name: Installer les dependances
+        run: npm install --no-audit --no-fund
+      - name: Construire l'installateur et la version portable
+        run: npx electron-builder --win nsis portable --x64 --publish never
+      - name: Verifier les fichiers
+        shell: bash
+        run: |
+          ls -la dist
+          ls dist/AfreeBot-Admin-PC-Setup-*.exe
+          ls dist/AfreeBot-Admin-PC-Portable-*.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admin-pc-win
+          path: |
+            dist/*.exe
+          if-no-files-found: error

@@ -1,0 +1,67 @@
+{
+  "name": "afreebot-admin-pc",
+  "productName": "AfreeBot Admin PC",
+  "version": "1.0.0",
+  "description": "Generateur de jetons de licence AfreeBot / TurboBot pour Windows",
+  "main": "main.js",
+  "author": "AfreeBot",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/run.js",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "mg.afreebot.adminpc",
+    "productName": "AfreeBot Admin PC",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "core/**/*",
+      "renderer/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AfreeBot Admin PC",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1036",
+      "artifactName": "AfreeBot-Admin-PC-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "AfreeBot-Admin-PC-Portable-${version}.${ext}"
+    }
+  }
+}
